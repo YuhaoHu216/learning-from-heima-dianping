@@ -16,4 +16,7 @@ public interface IShopService extends IService<Shop> {
 
     // 有缓存的查询
     Result queryById(Long id);
+
+    // 有缓存更新的店铺更新
+    Result update(Shop shop);
 }
