@@ -43,12 +43,12 @@ public class ShopServiceImpl extends ServiceImpl<ShopMapper, Shop> implements IS
     @Override
     public Result queryById(Long id) {
         //缓存穿透
-//        Shop shop = queryWithPassThrough(id);
+        Shop shop = queryWithPassThrough(id);
 
         //互斥锁解决缓存击穿
 //        Shop shop = queryWithMutex(id);
         // 逻辑过期解决缓存击穿
-        Shop shop = queryWithLogicalExpire(id);
+//        Shop shop = queryWithLogicalExpire(id);
         //7.返回
         return Result.ok(shop);
     }
@@ -125,7 +125,7 @@ public class ShopServiceImpl extends ServiceImpl<ShopMapper, Shop> implements IS
     }
 
     // 封装缓存穿透逻辑
-    public Shop queryWithThrough(Long id){
+    public Shop queryWithPassThrough(Long id){
         String key = CACHE_SHOP_KEY + id;
         //1.从redis查询商户缓存
         String shopJson = stringRedisTemplate.opsForValue().get(key);
