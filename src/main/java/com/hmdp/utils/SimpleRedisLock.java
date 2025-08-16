@@ -6,14 +6,14 @@ import org.springframework.stereotype.Component;
 import javax.annotation.Resource;
 import java.util.concurrent.TimeUnit;
 
-@Component
+
 public class SimpleRedisLock implements ILock{
 
     // 业务名称
     private String name;
     private static final String KEY_PREFIX = "lock:";
 
-    private final StringRedisTemplate stringRedisTemplate;
+    private StringRedisTemplate stringRedisTemplate;
 
     public SimpleRedisLock(String name, StringRedisTemplate stringRedisTemplate) {
         this.name = name;
