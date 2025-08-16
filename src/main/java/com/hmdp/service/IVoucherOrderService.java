@@ -16,4 +16,7 @@ public interface IVoucherOrderService extends IService<VoucherOrder> {
 
     // 购买秒杀优惠卷
     Result seckillVoucher(Long voucherId);
+
+    // 为代理创建的方法
+    Result createVoucherOrder(Long voucherId);
 }
