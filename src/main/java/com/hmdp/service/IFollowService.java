@@ -19,4 +19,7 @@ public interface IFollowService extends IService<Follow> {
 
     // 取消关注
     Result isFollow(Long followUserId);
+
+    // 查看共同关注
+    Result followCommons(Long id);
 }
