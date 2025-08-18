@@ -25,4 +25,10 @@ public interface IBlogService extends IService<Blog> {
 
     // 查询点赞列表
     Result queryBlogLikes(Long id);
+
+    // 新增笔记
+    Result saveBlog(Blog blog);
+
+    // 查询已关注用户的笔记
+    Result queryBlogOfFollow(Long max, Integer offset);
 }
