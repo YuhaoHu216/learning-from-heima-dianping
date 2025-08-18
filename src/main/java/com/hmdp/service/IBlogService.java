@@ -22,4 +22,7 @@ public interface IBlogService extends IService<Blog> {
 
     // 点赞功能
     Result likeBlog(Long id);
+
+    // 查询点赞列表
+    Result queryBlogLikes(Long id);
 }
