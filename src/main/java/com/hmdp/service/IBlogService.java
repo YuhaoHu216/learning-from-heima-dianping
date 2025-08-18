@@ -19,4 +19,7 @@ public interface IBlogService extends IService<Blog> {
 
     // 查热点笔记
     Result queryHotBlog(Integer current);
+
+    // 点赞功能
+    Result likeBlog(Long id);
 }
