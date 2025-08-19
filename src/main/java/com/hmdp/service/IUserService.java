@@ -31,4 +31,7 @@ public interface IUserService extends IService<User> {
      * @return
      */
     Result login(LoginFormDTO loginForm, HttpSession session);
+
+    // 用户签到
+    Result sign();
 }
