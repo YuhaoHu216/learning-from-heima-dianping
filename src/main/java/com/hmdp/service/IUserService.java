@@ -34,4 +34,10 @@ public interface IUserService extends IService<User> {
 
     // 用户签到
     Result sign();
+
+    /**
+     * 获取本月连续签到天数
+     * @return
+     */
+    Result signCount();
 }
