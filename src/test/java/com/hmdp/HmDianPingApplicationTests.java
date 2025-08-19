@@ -69,6 +69,22 @@ class HmDianPingApplicationTests {
         }
     }
 
+    @Test
+    void testHyperLogLog(){
+        String[] values = new String[1000];
+        int index = 0;
+        for(int i = 1; i < 1000000 ; i++){
+            values[index++] = "user_" + i;
+            if(i % 1000 == 0){
+                index = 0;
+                stringRedisTemplate.opsForHyperLogLog().add("hl1", values);
+            }
+        }
+        // 统计数量
+        Long count = stringRedisTemplate.opsForHyperLogLog().size("hl1");
+        System.out.println("count=" + count);
+    }
+
 
 
 
