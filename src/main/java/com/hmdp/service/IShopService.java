@@ -19,4 +19,7 @@ public interface IShopService extends IService<Shop> {
 
     // 有缓存更新的店铺更新
     Result update(Shop shop);
+
+    // 店铺信息查询
+    Result queryShopByType(Integer typeId, Integer current, Double x, Double y);
 }
